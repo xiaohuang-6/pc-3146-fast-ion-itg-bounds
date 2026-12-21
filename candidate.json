@@ -1,0 +1,320 @@
+{
+  "claim_type": "partial_result",
+  "data_shards": {
+    "conv_checks_2268.json.gz": {
+      "gz_bytes": 37459,
+      "gz_sha256": "645bf1cabed02a73b9d587857611f1973926bbf80c0ae1eb3cf824adc4c8c1dd",
+      "raw_bytes": 350911,
+      "raw_sha256": "569e49c26ca7c7bce9cbb28ecdf4fc0e268fe3393079b3071fce10d6cd0c4784"
+    },
+    "global_profiles_216.json.gz": {
+      "gz_bytes": 633352,
+      "gz_sha256": "cd48bfbf54c019597de21ba940f28ccc1eae4a3cc7e59df48c648431eab82b2f",
+      "raw_bytes": 3073349,
+      "raw_sha256": "a8a7cb0e9af62fc29fcc51cef17f7fa36abcbf03dc130d92910b458101a779b2"
+    },
+    "local_benchmarks_full.json.gz": {
+      "gz_bytes": 11161,
+      "gz_sha256": "68cb5d37ff2d81ce0d2c9ff9be305037581a957241fbedffcbec0dbdbebe8239",
+      "raw_bytes": 44378,
+      "raw_sha256": "6851d941c17162121b2d41607fec689eb7a4fb0ffb7e2ac25fd30b8474215fb7"
+    },
+    "local_summary_18144.json.gz": {
+      "gz_bytes": 1249933,
+      "gz_sha256": "cc33ef5e3dc44fb467f5ef521e989a06a195d195f85be7e2098705a9622d5a06",
+      "raw_bytes": 5935358,
+      "raw_sha256": "d0b1c783c98a7a9645bb11a349be6a91ae1e369706e8ae85af763ea99f83705"
+    },
+    "raw_shards_manifest.json.gz": {
+      "gz_bytes": 1219,
+      "gz_sha256": "0bef35ba8ec2c9760157e929e61f6da6216bea1004cb0e8575aa1bb9c8a45c81",
+      "raw_bytes": 3012,
+      "raw_sha256": "cf51268a6ef0e38fd04513b5eb76bc6ebda6f85f26ed584bb7ce2a738dc71acb"
+    }
+  },
+  "main_results": {
+    "theorem_1": {
+      "adi_eq_dil_bug_count": 18144,
+      "alpha_SD_E350_te1_Teff_over_Ti": [
+        "66.3754438780",
+        "66.3754438781"
+      ],
+      "alpha_SD_E350_te1_sumG": [
+        "0.015065812619458",
+        "0.015065812619459"
+      ],
+      "quasineutrality": {
+        "max_RLni": "100/21",
+        "max_dil_over_pure": 1.041301,
+        "min_RLni": "-32/7",
+        "min_ni": "21/25",
+        "n_dil_gt_pure": 144,
+        "n_neg_RLni": 5328
+      },
+      "stix_Ec_over_Te_rel_err_pct": {
+        "NBI_D_SD": [
+          "2.499167",
+          "2.499168"
+        ],
+        "alpha_SD": [
+          "2.801964",
+          "2.801965"
+        ]
+      },
+      "true_adiabatic_audit_ky030_RLnf0": {
+        "ICRH_He3_Maxw": {
+          "boltzmann_share_gt50": 892,
+          "boltzmann_share_med_pct": 90.57,
+          "kin_gt_adi_true": 325,
+          "max_rel_gd_ga_pct": 20.9442,
+          "med_rel_gd_ga_pct": 0.541,
+          "n": 919
+        },
+        "NBI_D_SD": {
+          "boltzmann_share_gt50": 932,
+          "boltzmann_share_med_pct": 94.19,
+          "kin_gt_adi_true": 164,
+          "max_rel_gd_ga_pct": 2.8818,
+          "med_rel_gd_ga_pct": 0.1054,
+          "n": 932
+        },
+        "alpha_SD": {
+          "boltzmann_share_gt50": 923,
+          "boltzmann_share_med_pct": 94.61,
+          "kin_gt_adi_true": 170,
+          "max_rel_gd_ga_pct": 12.7904,
+          "med_rel_gd_ga_pct": 0.1593,
+          "n": 923
+        }
+      }
+    },
+    "theorem_2": {
+      "icrh_wrpos_sign_disagreements": 0,
+      "icrh_wrneg_sign_disagreements": 90,
+      "sd_bulk_RLnf_bound_at_wr_over_ky_2p5": {
+        "NBI_D_SD_te1.0": [
+          "0.12324542",
+          "0.12324543"
+        ],
+        "NBI_D_SD_te1.3": [
+          "0.094804171",
+          "0.094804172"
+        ],
+        "alpha_SD_te1.0": [
+          "0.12362936",
+          "0.12362937"
+        ],
+        "alpha_SD_te1.3": [
+          "0.095099511",
+          "0.095099512"
+        ]
+      },
+      "total_RLnf0_perky_gt_all_qf_neg": 65,
+      "total_RLnf0_wrpos_qf_neg": 44449,
+      "total_RLnf2p_qf_pos": 225283,
+      "total_neg_qi": 1691
+    },
+    "theorem_3": {
+      "RLnf_at_r0": [
+        4.6875,
+        12.0,
+        24.489796
+      ],
+      "complex_saddle_gap_idx27_ky025_dil": 0.000828,
+      "dg_ratio_1_3200_over_1_6400": {
+        "max": 2.0523,
+        "med": 1.9941,
+        "min": 1.3493
+      },
+      "kin_gt_dil_all_rho_star": [
+        864,
+        864,
+        864,
+        864,
+        864,
+        864,
+        864
+      ],
+      "n_fail_modes": 432,
+      "n_ok_modes": 1728,
+      "sin_pi_20": [
+        "0.156434465040",
+        "0.156434465041"
+      ],
+      "w_ratio_1_6400_over_1_3200": {
+        "max": 1.4136,
+        "med": 1.4134,
+        "min": 1.4128
+      },
+      "weber_max_g_err_1_6400": 4.931e-06,
+      "weber_max_wr_err_1_6400": 3.803e-06,
+      "within_1_5_10_pct_by_rho": {
+        "1/100": [
+          0,
+          0,
+          0
+        ],
+        "1/1600": [
+          577,
+          1728,
+          1728
+        ],
+        "1/200": [
+          0,
+          0,
+          733
+        ],
+        "1/3200": [
+          1486,
+          1728,
+          1728
+        ],
+        "1/400": [
+          0,
+          648,
+          1514
+        ],
+        "1/6400": [
+          1718,
+          1728,
+          1728
+        ],
+        "1/800": [
+          0,
+          1512,
+          1728
+        ]
+      }
+    },
+    "theorem_4": {
+      "conv_high_gamma_count": 1348,
+      "conv_high_gamma_max_abs_dg": 0.0,
+      "conv_max_rel_low_gamma": 0.1708,
+      "conv_mismatch_ok": 4,
+      "kin_ky120_unstable": 5206,
+      "manifest_shards": 16,
+      "neg_Q_ml_count": 75,
+      "pure_ky120_unstable": 5292,
+      "rouche_ICRH_RLTi10_RLne2_nf008_te13": {
+        "adi_true": [
+          0.79194808,
+          0.58625744
+        ],
+        "adi_true_vs_dil_pct": -3.77,
+        "boltzmann_share_pct": 96.51,
+        "dil": [
+          0.80047263,
+          0.60925254
+        ],
+        "kin": [
+          0.80350553,
+          0.58542493
+        ],
+        "margins": [
+          "17.85",
+          "18.55",
+          "18.36"
+        ],
+        "ok": [
+          true,
+          true,
+          true
+        ]
+      },
+      "rouche_pure_ITG": {
+        "g": 0.48030601,
+        "margin": "22.33",
+        "ok": true,
+        "rad": 1e-06,
+        "wr": 0.81323129
+      }
+    }
+  },
+  "problem_id": "PC-003146",
+  "problem_short": "PC-3146",
+  "references": [
+    {
+      "cite": "M. Yoshida et al., Transport and confinement physics: Chapter 2 of the special issue: on the path to tokamak burning plasma operation, Nucl. Fusion 65, 033001 (2025)",
+      "doi": "10.1088/1741-4326/ad8ced",
+      "id": 1
+    },
+    {
+      "cite": "A. Di Siena et al., Understanding turbulence suppression in JET D-T plasma with highly energetic fast ions via global gyrokinetic GENE simulations, Nucl. Fusion 65, 086019 (2025)",
+      "doi": "10.1088/1741-4326/adeac0",
+      "id": 2
+    },
+    {
+      "cite": "A. Di Siena et al., First global gyrokinetic profile predictions of ITER burning plasma, Nucl. Fusion 66, 046001 (2026)",
+      "doi": "10.1088/1741-4326/ae46af",
+      "id": 3
+    },
+    {
+      "arxiv": "2605.10694",
+      "cite": "A. Di Siena et al., How Fusion-Born Alpha Particles Suppress Microturbulence in Burning Plasmas, arXiv:2605.10694v1 (2026)",
+      "id": 4,
+      "locator": "Results and Methods (opened HTML)"
+    },
+    {
+      "arxiv": "2606.15965",
+      "cite": "J. Hall et al., Impact of energetic alpha particles on core turbulence in an ARC-class fusion power plant, arXiv:2606.15965v1 (2026)",
+      "id": 5,
+      "locator": "Sec. 4.2, Sec. 4.3, and Sec. 5 (opened HTML)"
+    },
+    {
+      "cite": "J. Citrin et al., Nonlinear Stabilization of Tokamak Microturbulence by Fast Ions, Phys. Rev. Lett. 111, 155001 (2013)",
+      "doi": "10.1103/PhysRevLett.111.155001",
+      "id": 6
+    },
+    {
+      "cite": "A. Di Siena et al., Fast-ion stabilization of tokamak plasma turbulence, Nucl. Fusion 58, 054002 (2018)",
+      "doi": "10.1088/1741-4326/aaaf26",
+      "id": 7
+    },
+    {
+      "cite": "A. Di Siena et al., Resonant interaction of energetic ions with bulk-ion plasma micro-turbulence, Phys. Plasmas 26, 052504 (2019)",
+      "doi": "10.1063/1.5087203",
+      "id": 8
+    },
+    {
+      "cite": "S. Mazzi et al., Enhanced performance in fusion plasmas through turbulence suppression by megaelectronvolt ions, Nat. Phys. 18, 776-782 (2022)",
+      "doi": "10.1038/s41567-022-01626-8",
+      "id": 9
+    },
+    {
+      "cite": "T. H. Stix, Heating of toroidal plasmas by neutral injection, Plasma Phys. 14, 367-384 (1972)",
+      "doi": "10.1088/0032-1028/14/4/002",
+      "id": 10
+    },
+    {
+      "cite": "F. Romanelli and F. Zonca, The radial structure of the ion-temperature-gradient-driven mode, Phys. Fluids B 5, 4081-4089 (1993)",
+      "doi": "10.1063/1.860576",
+      "id": 11
+    },
+    {
+      "cite": "J. W. Connor, J. B. Taylor, and H. R. Wilson, Shear damping of drift waves in toroidal plasmas, Phys. Rev. Lett. 70, 1803-1805 (1993)",
+      "doi": "10.1103/PhysRevLett.70.1803",
+      "id": 12
+    },
+    {
+      "cite": "J. Candy, R. E. Waltz, and W. Dorland, The local limit of global gyrokinetic simulations, Phys. Plasmas 11, L25-L28 (2004)",
+      "doi": "10.1063/1.1695358",
+      "id": 13
+    },
+    {
+      "cite": "F. Johansson, Arb: Efficient Arbitrary-Precision Midpoint-Radius Interval Arithmetic, IEEE Trans. Comput. 66, 1281-1292 (2017)",
+      "doi": "10.1109/TC.2017.2690633",
+      "id": 14
+    }
+  ],
+  "title": "Certified electrostatic dispersion analysis, fast-ion sign-reversal laws, complex-Weber finite-rho* asymptotics, and 16-shard linear ITG scan audit (partial result)",
+  "verification": {
+    "byte_exact_replay": true,
+    "check_output_sha256": "f79ce75901a282c7a05cf2ee65b554d385a46209edadac6e3a8e74930314b787",
+    "command": "sh verify.sh",
+    "exit_code": 0,
+    "nondegenerate_arb_intervals": 95,
+    "status": "PASS",
+    "tamper_tests_passed": "7/7"
+  },
+  "which_open_part": "Leaves open determining for which burning-plasma profiles and energetic-ion/alpha populations electromagnetic, nonlinear, alpha-driven TAE/zonal-flow stabilization substantially reduces ITG ion heat flux relative to flux-matched thermalized-alpha controls retaining self-heating, and determining when radially local electromagnetic gyrokinetic simulations reproduce global ones."
+}
