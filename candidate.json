@@ -121,6 +121,17 @@
         24.489796
       ],
       "complex_saddle_gap_idx27_ky025_dil": 0.000828,
+      "idx27_ky025_dil_dg_ratio_local": 1.5383,
+      "idx27_ky025_dil_dg_ratio_saddle": 1.997,
+      "min_ratio_profiles_ky025_dil": {
+        "dg_ratio_local": 1.3493,
+        "dg_ratio_saddle": 1.9988,
+        "gap": 0.001359,
+        "idxs": [25, 61, 169, 205],
+        "local_gmax": 0.196434,
+        "om0_imag": 0.195075,
+        "r_star": [0.4978, 0.00849]
+      },
       "dg_ratio_1_3200_over_1_6400": {
         "max": 2.0523,
         "med": 1.9941,
@@ -304,12 +315,45 @@
       "cite": "F. Johansson, Arb: Efficient Arbitrary-Precision Midpoint-Radius Interval Arithmetic, IEEE Trans. Comput. 66, 1281-1292 (2017)",
       "doi": "10.1109/TC.2017.2690633",
       "id": 14
+    },
+    {
+      "arxiv": "1801.00664",
+      "cite": "G. J. Wilkie, A. Iantchenko, I. G. Abel, E. Highcock, and I. Pusztai, First principles of modelling the stabilization of microturbulence by fast ions, Nucl. Fusion 58, 082024 (2018)",
+      "doi": "10.1088/1741-4326/aab727",
+      "id": 15,
+      "locator": "Sec. 2.1, Sec. 3.3 Eq. (14), Sec. 3.4 Eq. (15), and Conclusion (opened v3 HTML)"
+    },
+    {
+      "cite": "J. Citrin and P. Mantica, Overview of tokamak turbulence stabilization by fast ions, Plasma Phys. Control. Fusion 65, 033001 (2023)",
+      "doi": "10.1088/1361-6587/acab2b",
+      "id": 16,
+      "locator": "Metadata and abstract verified via Crossref (full text not opened)"
     }
   ],
+  "baseline_scope_note": "The silent fmode=2 (adiabatic==dilution) bug, Stix Ec/Te rounding, high-ky truncation at ky=1.2, and Q_ml pathology occur solely in our own reduced solve.cpp baseline, not in published PC-3146 simulations.",
+  "raw_archive": {
+    "raw_gz_total_bytes": 9264538,
+    "raw_shards": 16,
+    "raw_shards_dir": "data/raw_shards",
+    "raw_total_bytes": 52052431,
+    "regenerator": "regenerate_summary.py",
+    "solve_cpp_bytes": 26624,
+    "solve_cpp_sha256": "a00a7bd28a3b0a16d0d4ccfb572b1b2821ebfe56ee10a8177bd45898021fe524",
+    "wrneg_counts": {
+      "ICRH_He3_Maxw": 302,
+      "NBI_D_SD": 302,
+      "alpha_SD": 286
+    },
+    "wrneg_min_omega_r_minus_omega_min": {
+      "ICRH_He3_Maxw": 0.064369,
+      "NBI_D_SD": 0.041318,
+      "alpha_SD": 0.035435
+    }
+  },
   "title": "Certified electrostatic dispersion analysis, fast-ion sign-reversal laws, complex-Weber finite-rho* asymptotics, and 16-shard linear ITG scan audit (partial result)",
   "verification": {
     "byte_exact_replay": true,
-    "check_output_sha256": "f79ce75901a282c7a05cf2ee65b554d385a46209edadac6e3a8e74930314b787",
+    "check_output_sha256": "288b0a9b8a5bce6f2defb091a83376f5a1f69a9368f84d5ae6a63ab623bef297",
     "command": "sh verify.sh",
     "exit_code": 0,
     "nondegenerate_arb_intervals": 95,

@@ -2,7 +2,10 @@
 """Standalone certified verifier for PC-003146 (partial result).
 
 Verifies:
-  1. Deterministic data shard integrity (SHA-256) and basic text cleanliness.
+  1. Deterministic data shard integrity (SHA-256), standalone solve.cpp and
+     all 16 lossless gzip-compressed raw simulation shards verified against
+     data/raw_shards_manifest.json.gz, plus direct raw-shard regeneration and
+     Theorem 2 / omega_r - omega_min verification via regenerate_summary.py.
   2. Theorem 1: Slowing-down and Maxwellian distribution positivity, certified
      flint.acb.integral enclosures of sumG_f and T_eff/T_i = 1/sumG_f with
      explicit analytic tail bounds (s >= 8), exact Stix (1972) E_c/T_e 50-50 D-T
@@ -19,8 +22,9 @@ Verifies:
      asymptotics verified against all 1,728 converged global modes (scaling
      ratios, accuracy thresholds, RLnf(0.5) >= 4.6875 regime), independent
      complex-saddle Weber comparison on 8 modes across 6 diverse profiles across
-     all 3 families (including an asymmetric complex saddle r* not in R), and
-     exact uniform Dirichlet box-mode edge sin(pi/20).
+     all 3 families (distinguishing idx=27, ky=0.25, dil from the minimum-ratio
+     profiles idx=25, 61, 169, 205), and exact uniform Dirichlet box-mode edge
+     sin(pi/20).
   5. Theorem 4: Rouché-certified flint.acb 1D-Faddeeva verification of the
      pure-ITG test root and the worst-case ICRH (dil, true adiabatic, kin)
      roots, complete 2,268-item doubled-grid convergence audit, high-ky
@@ -43,6 +47,8 @@ import flint
 from flint import acb, arb, ctx
 import numpy as np
 from scipy.special import erfc, j0, j1
+
+from regenerate_summary import verify_and_regenerate
 
 EXPECTED_SHARDS = {
     "local_summary_18144.json.gz": "cc33ef5e3dc44fb467f5ef521e989a06a195d195f85be7e2098705a9622d5a06",
@@ -582,6 +588,8 @@ def verify_theorem_3(glob: dict, bench: dict) -> dict:
     max_g_err = 0.0
     max_wr_err = 0.0
     complex_saddle_gap = None
+    idx27_ratio_local = None
+    idx27_ratio_saddle = None
     for idx, ky, fmode_name in weber_cases:
         P = profiles[idx]
         Zf, mf_m, kind, ec = fams_spec[P["fam"]]
@@ -667,6 +675,10 @@ def verify_theorem_3(glob: dict, bench: dict) -> dict:
         assert abs(w_pred - w_num) / w_num < 0.005, (idx, w_pred, w_num)
         if idx == 27 and ky == 0.25 and fmode_name == "dilution":
             complex_saddle_gap = m_obj["local_gmax"] - om0.imag
+            g6 = m_obj["global"][5]["g"]
+            g7 = m_obj["global"][6]["g"]
+            idx27_ratio_local = (m_obj["local_gmax"] - g6) / (m_obj["local_gmax"] - g7)
+            idx27_ratio_saddle = (om0.imag - g6) / (om0.imag - g7)
             assert complex_saddle_gap > 5e-4, complex_saddle_gap
         weber_results.append({
             "idx": idx,
@@ -682,6 +694,58 @@ def verify_theorem_3(glob: dict, bench: dict) -> dict:
             "w_pred": round(w_pred, 3),
             "w_num": w_num,
         })
+
+    # Verify the four identical-dilution minimum-ratio profiles (idx=25, 61, 169, 205; ky=0.25)
+    min_idxs = [25, 61, 169, 205]
+    min_modes = [
+        [m for m in profiles[i]["modes"] if m["ky"] == 0.25 and m["fmode"] == "dilution"][0]
+        for i in min_idxs
+    ]
+    min_lg = min_modes[0]["local_gmax"]
+    min_g6 = min_modes[0]["global"][5]["g"]
+    min_g7 = min_modes[0]["global"][6]["g"]
+    for m_chk in min_modes[1:]:
+        assert m_chk["local_gmax"] == min_lg
+        assert m_chk["global"][5]["g"] == min_g6
+        assert m_chk["global"][6]["g"] == min_g7
+    P25 = profiles[25]
+    Zf25 = fams_spec[P25["fam"]][0]
+    ti25 = build_tab_np(ion, 0.25, 0.5 / P25["q"])
+
+    def D0_25(rr, ww):
+        RLTi = P25["g0"] + P25["g1"] * np.exp(-((rr - P25["r0"]) / P25["wT"]) ** 2)
+        nf = P25["nf0"] * np.exp(-(rr / P25["wf"]) ** 2)
+        RLnf = 2.0 * P25["aspect"] * rr / (P25["wf"] ** 2)
+        ni = 1.0 - Zf25 * nf
+        RLni = (P25["RLne"] - Zf25 * nf * RLnf) / ni
+        invi = 1.0 / (ww - ti25["wd"] - ti25["kv"])
+        Si = ww * np.sum(ti25["a"] * ti25["Gk"] * invi) - RLni * np.sum(ti25["a"] * ti25["Fk"] * invi) - RLTi * np.sum(ti25["a"] * ti25["FkE"] * invi)
+        return 1.0 / P25["tau_e"] + ni * (ion["sumG"] - Si)
+
+    r_s25 = complex(P25["r0"], 0.0)
+    om0_25 = complex(min_modes[0]["local_wr"], min_lg)
+    hr, hw = 1e-5, 1e-6 * (1.0 + abs(om0_25))
+    for _ in range(15):
+        d0 = D0_25(r_s25, om0_25)
+        dr = (D0_25(r_s25 + hr, om0_25) - D0_25(r_s25 - hr, om0_25)) / (2.0 * hr)
+        drr = (D0_25(r_s25 + hr, om0_25) - 2.0 * d0 + D0_25(r_s25 - hr, om0_25)) / (hr * hr)
+        dw = (D0_25(r_s25, om0_25 + hw) - D0_25(r_s25, om0_25 - hw)) / (2.0 * hw)
+        drw = (
+            D0_25(r_s25 + hr, om0_25 + hw)
+            - D0_25(r_s25 + hr, om0_25 - hw)
+            - D0_25(r_s25 - hr, om0_25 + hw)
+            + D0_25(r_s25 - hr, om0_25 - hw)
+        ) / (4.0 * hr * hw)
+        step = np.linalg.solve(np.array([[dr, dw], [drr, drw]], dtype=complex), np.array([d0, dr], dtype=complex))
+        r_s25 -= step[0]
+        om0_25 -= step[1]
+        if abs(step[0]) + abs(step[1]) < 1e-12:
+            break
+    min_gap = min_lg - om0_25.imag
+    min_ratio_local = (min_lg - min_g6) / (min_lg - min_g7)
+    min_ratio_saddle = (om0_25.imag - min_g6) / (om0_25.imag - min_g7)
+    assert abs(min_ratio_local - dg_ratios[0]) < 1e-12 and round(min_ratio_local, 4) == 1.3493
+    assert 1.99 < min_ratio_saddle < 2.01, min_ratio_saddle
 
     return {
         "n_ok_modes": n_ok,
@@ -705,6 +769,17 @@ def verify_theorem_3(glob: dict, bench: dict) -> dict:
         "weber_max_g_err_1_6400": float(f"{max_g_err:.3e}"),
         "weber_max_wr_err_1_6400": float(f"{max_wr_err:.3e}"),
         "complex_saddle_gap_idx27_ky025_dil": round(complex_saddle_gap, 6),
+        "idx27_ky025_dil_dg_ratio_local": round(idx27_ratio_local, 4),
+        "idx27_ky025_dil_dg_ratio_saddle": round(idx27_ratio_saddle, 4),
+        "min_ratio_profiles_ky025_dil": {
+            "idxs": min_idxs,
+            "r_star": [round(r_s25.real, 5), round(r_s25.imag, 5)],
+            "local_gmax": min_lg,
+            "om0_imag": round(om0_25.imag, 6),
+            "gap": round(min_gap, 6),
+            "dg_ratio_local": round(min_ratio_local, 4),
+            "dg_ratio_saddle": round(min_ratio_saddle, 4),
+        },
         "weber_cases": weber_results,
     }
 
@@ -998,6 +1073,19 @@ def main() -> int:
     shard_info, loc, glob, conv, bench, man = verify_shards(data_dir)
     print(f"[PASS] Data shards verified (SHA-256 + LF): {sorted(shard_info.keys())}")
 
+    raw_check = verify_and_regenerate(here, write_summary=False)
+    assert raw_check["adi_eq_dil_raw"] == 18144
+    assert raw_check["local_summary_gz_byte_exact"]
+    assert raw_check["global_profiles_raw_exact"] and raw_check["conv_checks_raw_exact"]
+    print(
+        f"[PASS] Raw archive verified (solve.cpp + {raw_check['raw_shards']} lossless shards): "
+        f"adi==dil raw={raw_check['adi_eq_dil_raw']}/18144; "
+        f"summary gz byte-exact={raw_check['local_summary_gz_byte_exact']}; "
+        f"min(wr-wmin): ICRH=+{raw_check['wrneg_min_omega_r_minus_omega_min']['ICRH_He3_Maxw']:.6f}, "
+        f"alpha=+{raw_check['wrneg_min_omega_r_minus_omega_min']['alpha_SD']:.6f}, "
+        f"NBI=+{raw_check['wrneg_min_omega_r_minus_omega_min']['NBI_D_SD']:.6f}"
+    )
+
     thm1 = verify_theorem_1(loc, bench)
     print(
         f"[PASS] Theorem 1: adi==dil on {thm1['adi_eq_dil_count']}/18144; "
@@ -1025,7 +1113,8 @@ def main() -> int:
         f"dg(1/3200)/dg(1/6400) med={thm3['dg_ratio_1_3200_over_1_6400']['med']}; "
         f"w(1/6400)/w(1/3200) med={thm3['w_ratio_1_6400_over_1_3200']['med']}; "
         f"Weber 1/6400 max |dg|={thm3['weber_max_g_err_1_6400']:.3e}, max |dwr|={thm3['weber_max_wr_err_1_6400']:.3e}; "
-        f"complex saddle gap (idx=27,ky=0.25,dil)={thm3['complex_saddle_gap_idx27_ky025_dil']}"
+        f"complex saddle gap (idx=27,ky=0.25,dil)={thm3['complex_saddle_gap_idx27_ky025_dil']} (ratio={thm3['idx27_ky025_dil_dg_ratio_local']}), "
+        f"min-ratio idx={thm3['min_ratio_profiles_ky025_dil']['idxs']} gap={thm3['min_ratio_profiles_ky025_dil']['gap']} (ratio={thm3['min_ratio_profiles_ky025_dil']['dg_ratio_local']})"
     )
 
     thm4 = verify_theorem_4(loc, conv, bench, man)
@@ -1049,6 +1138,7 @@ def main() -> int:
         "nondegenerate_arb_intervals": INTERVAL_COUNT,
         "tamper_tests_passed": tamper,
         "shards": shard_info,
+        "raw_archive": raw_check,
         "theorem_1": thm1,
         "theorem_2": thm2,
         "theorem_3": thm3,
